@@ -1,0 +1,246 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Check,
+  ChevronDown,
+  Copy,
+  FileText,
+  RefreshCw,
+  Square,
+  Volume2,
+  Sparkles,
+} from "lucide-react";
+import { Message } from "@/types/chat";
+import { MarkdownRenderer } from "./MarkdownRenderer";
+import { GrokLogo } from "./GrokLogo";
+
+interface MessageItemProps {
+  message: Message;
+  isLast: boolean;
+  onRegenerate?: () => void;
+  onSpeak?: (text: string, messageId: string) => void;
+  speakingId?: string | null;
+}
+
+function splitThinkTags(raw: string): {
+  reasoning: string;
+  answer: string;
+  isThinkingOpen: boolean;
+} {
+  const openIdx = raw.indexOf("<think>");
+  if (openIdx === -1) {
+    return { reasoning: "", answer: raw, isThinkingOpen: false };
+  }
+  const closeIdx = raw.indexOf("</think>");
+  if (closeIdx === -1) {
+    return {
+      reasoning: raw.slice(openIdx + 7).trim(),
+      answer: raw.slice(0, openIdx).trim(),
+      isThinkingOpen: true,
+    };
+  }
+  const reasoning = raw.slice(openIdx + 7, closeIdx).trim();
+  const answer = (
+    raw.slice(0, openIdx) + raw.slice(closeIdx + 8)
+  ).trim();
+  return { reasoning, answer, isThinkingOpen: false };
+}
+
+export function MessageItem({
+  message,
+  isLast,
+  onRegenerate,
+  onSpeak,
+  speakingId,
+}: MessageItemProps) {
+  const [copied, setCopied] = useState(false);
+  const [showThinking, setShowThinking] = useState(false);
+
+  const isUser = message.role === "user";
+  const parsed = splitThinkTags(message.content);
+  const combinedReasoning = [message.reasoning, parsed.reasoning]
+    .filter(Boolean)
+    .join("\n\n");
+  const displayAnswer = parsed.answer;
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(displayAnswer || message.content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+
+  const isSpeaking = speakingId === message.id;
+
+  if (isUser) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, ease: "easeOut" }}
+        className="flex justify-end mb-6"
+      >
+        <div className="max-w-[82%] sm:max-w-[72%] space-y-2">
+          {message.attachments && message.attachments.length > 0 && (
+            <div className="flex flex-wrap justify-end gap-2">
+              {message.attachments.map((att) =>
+                att.dataUrl && att.type.startsWith("image/") ? (
+                  <img
+                    key={att.id}
+                    src={att.dataUrl}
+                    alt={att.name}
+                    className="max-h-48 rounded-xl border border-[var(--border-subtle)] object-cover"
+                  />
+                ) : (
+                  <div
+                    key={att.id}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)]"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span className="truncate max-w-[180px]">{att.name}</span>
+                  </div>
+                )
+              )}
+            </div>
+          )}
+          <div className="px-4 py-3 rounded-2xl rounded-br-sm bg-[var(--bubble-user)] border border-[var(--border-subtle)] text-[15px] leading-relaxed whitespace-pre-wrap">
+            {message.content}
+          </div>
+        </div>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      className="group mb-7 flex gap-3.5 items-start"
+    >
+      <div className="shrink-0 mt-0.5 w-7 h-7 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-primary)]">
+        <GrokLogo size={16} spinning={Boolean(message.isStreaming)} />
+      </div>
+
+      <div className="flex-1 min-w-0">
+        {combinedReasoning && (
+          <div className="mb-3">
+            <button
+              type="button"
+              onClick={() => setShowThinking((v) => !v)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span>
+                {parsed.isThinkingOpen && message.isStreaming
+                  ? "Thinking..."
+                  : "Thought process"}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                  showThinking ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            <AnimatePresence>
+              {showThinking && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-2 p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-xs text-[var(--text-secondary)] font-mono whitespace-pre-wrap leading-relaxed">
+                    {combinedReasoning}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
+
+        {message.error ? (
+          <div className="p-3.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-sm text-[var(--text-primary)]">
+            <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] block mb-1">
+              Request Error
+            </span>
+            {message.error}
+          </div>
+        ) : (
+          <div className="relative">
+            {displayAnswer ? (
+              <MarkdownRenderer content={displayAnswer} />
+            ) : message.isStreaming ? (
+              <div className="flex items-center gap-2 py-1 text-sm text-[var(--text-secondary)]">
+                <span className="inline-block w-2 h-2 rounded-full bg-[var(--text-primary)] animate-pulse" />
+                <span className="font-mono text-xs">Generating...</span>
+              </div>
+            ) : null}
+
+            {message.isStreaming && displayAnswer && (
+              <span className="inline-block w-2 h-4 ml-1 align-middle bg-[var(--text-primary)] animate-pulse" />
+            )}
+          </div>
+        )}
+
+        {!message.isStreaming && (
+          <div className="mt-2.5 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+              <button
+                type="button"
+                onClick={handleCopy}
+                title="Copy response"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              >
+                {copied ? (
+                  <Check className="w-3.5 h-3.5" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+              </button>
+
+              {onSpeak && displayAnswer && (
+                <button
+                  type="button"
+                  onClick={() => onSpeak(displayAnswer, message.id)}
+                  title={isSpeaking ? "Stop speaking" : "Read aloud"}
+                  className={`p-1.5 rounded-lg hover:bg-[var(--bg-hover)] transition-colors cursor-pointer ${
+                    isSpeaking
+                      ? "text-[var(--text-primary)] bg-[var(--bg-hover)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  {isSpeaking ? (
+                    <Square className="w-3.5 h-3.5 fill-current" />
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              )}
+
+              {isLast && onRegenerate && (
+                <button
+                  type="button"
+                  onClick={onRegenerate}
+                  title="Regenerate response"
+                  className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            {message.model && (
+              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                {message.model}
+                {message.tokenEstimate ? ` · ~${message.tokenEstimate} tok` : ""}
+              </span>
+            )}
+          </div>
+        )}
+      </div>
+    </motion.div>
+  );
+}
