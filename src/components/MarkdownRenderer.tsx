@@ -119,7 +119,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           },
           table({ children }) {
             return (
-              <div className="my-3 overflow-x-auto rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)]">
+              <div className="my-3 overflow-x-auto rounded-none border-[3px] border-black shadow-[4px_4px_0_#000]">
                 <table className="w-full text-left text-sm border-collapse">
                   {children}
                 </table>
@@ -194,8 +194,8 @@ function CodeBlock({
   };
 
   return (
-    <div className="my-3.5 rounded-none overflow-hidden border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--code-bg)]">
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)]">
+    <div className="my-3.5 rounded-none overflow-hidden border-[3px] border-black shadow-[5px_5px_0_#000] bg-[var(--code-bg)]">
+      <div className="flex items-center justify-between px-3.5 py-2 border-b-[3px] border-black bg-[#FFEB3B] text-black text-xs font-bold">
         <span className="font-mono uppercase tracking-wider text-[11px]">
           {language}
         </span>
@@ -204,7 +204,7 @@ function CodeBlock({
             <button
               type="button"
               onClick={onPreview}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-none border-[2px] border-black bg-[#2196F3] text-black hover:bg-[#FFFFFF] transition-colors duration-100 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>Preview</span>
@@ -213,7 +213,7 @@ function CodeBlock({
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1 px-2 py-0.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-none border-[2px] border-black bg-[#FFFFFF] text-black hover:bg-[#4CAF50] transition-colors duration-100 cursor-pointer"
           >
             {copied ? (
               <>

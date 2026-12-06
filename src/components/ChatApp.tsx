@@ -284,7 +284,7 @@ export function ChatApp() {
 
         <main className="flex-1 flex flex-col min-w-0 h-full relative">
           {/* Top Bar */}
-          <header className="h-14 shrink-0 px-5 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] z-20">
+          <header className="h-16 shrink-0 px-5 flex items-center justify-between border-b-[3px] border-black bg-[var(--bg-primary)] z-20">
             <div className="flex items-center gap-3">
               {!sidebarOpen && (
                 <button
@@ -292,7 +292,7 @@ export function ChatApp() {
                   onClick={() => setSidebarOpen(true)}
                   aria-label="Open sidebar"
                   title="Open sidebar"
-                  className="p-2 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                  className="p-2 rounded-none border-[3px] border-black bg-[#FFEB3B] text-black shadow-[3px_3px_0_#000] nb-press cursor-pointer"
                 >
                   <PanelLeft className="w-4 h-4" />
                 </button>
@@ -301,13 +301,13 @@ export function ChatApp() {
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] hover:border-t-[var(--accent-rule)] bg-[var(--bg-elevated)] text-xs transition-colors duration-200 cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-none border-[3px] border-black bg-[#FFFFFF] text-black shadow-[3px_3px_0_#000] nb-press text-xs font-bold cursor-pointer"
               >
-                <span className="font-medium uppercase tracking-wider">
+                <span className="uppercase tracking-wider">
                   {PROVIDERS[activePid].shortName}
                 </span>
-                <span className="text-[var(--text-secondary)]">/</span>
-                <span className="font-mono text-[var(--text-secondary)] max-w-[140px] sm:max-w-[220px] truncate">
+                <span>/</span>
+                <span className="font-mono max-w-[140px] sm:max-w-[220px] truncate">
                   {activeCfg?.selectedModel}
                 </span>
               </button>
@@ -316,22 +316,22 @@ export function ChatApp() {
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(true)}
-                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-[var(--border-strong)] bg-[var(--accent-bg)] text-[var(--accent-fg)] text-xs uppercase tracking-wider font-medium hover:opacity-90 transition-opacity duration-200 cursor-pointer"
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-none nb-button text-xs uppercase tracking-wider cursor-pointer"
                 >
-                  <KeyRound className="w-3 h-3" />
+                  <KeyRound className="w-3.5 h-3.5" />
                   <span>Add API Key</span>
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               {!isHero && (
                 <button
                   type="button"
                   onClick={exportMarkdown}
                   aria-label="Export chat as Markdown"
                   title="Export chat as Markdown"
-                  className="p-2 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                  className="p-2 rounded-none border-[3px] border-black bg-[#4CAF50] text-black shadow-[3px_3px_0_#000] nb-press cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                 </button>
@@ -341,7 +341,7 @@ export function ChatApp() {
                 onClick={() => setCommandPaletteOpen(true)}
                 aria-label="Open Command Palette"
                 title="Command Palette (Ctrl+K)"
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-none border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-none border-[3px] border-black bg-[#2196F3] text-black shadow-[3px_3px_0_#000] nb-press text-xs font-bold cursor-pointer"
               >
                 <Command className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline font-mono text-[11px]">K</span>
@@ -355,18 +355,19 @@ export function ChatApp() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col items-center text-center mb-8"
               >
-                <div className="w-12 h-12 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-elevated)] flex items-center justify-center mb-5">
-                  <GrokLogo size={24} />
+                <div className="w-14 h-14 rounded-none border-[4px] border-black bg-[#FFEB3B] text-black shadow-[6px_6px_0_#000] flex items-center justify-center mb-5">
+                  <GrokLogo size={28} />
                 </div>
-                <span className="eyebrow mb-2">Swiss Monochrome Workspace</span>
-                <h1 className="text-3xl sm:text-4xl font-light tracking-tight mb-3">
-                  What&apos;s on your mind?
+                <span className="nb-tag mb-3">Neubrutalist AI Workspace</span>
+                <h1 className="text-3xl sm:text-5xl font-bold tracking-tight mb-3">
+                  What&apos;s on your{" "}
+                  <span className="nb-highlight">mind?</span>
                 </h1>
-                <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">
-                  Bring your own API key. Type or speak in real time with clarity.
+                <p className="text-xs sm:text-sm font-medium text-[var(--text-secondary)] max-w-md">
+                  Bring your own API key. Type or speak in real time.
                 </p>
               </motion.div>
 
@@ -380,20 +381,30 @@ export function ChatApp() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ delay: 0.12, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl"
+                transition={{ delay: 0.1, duration: 0.28 }}
+                className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl"
               >
-                {STARTER_CHIPS.map((chip) => (
-                  <button
-                    key={chip}
-                    type="button"
-                    onClick={() => void handleSend(chip, [])}
-                    className="swiss-card flex items-start gap-2.5 p-3.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-left text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--text-primary)]" />
-                    <span>{chip}</span>
-                  </button>
-                ))}
+                {STARTER_CHIPS.map((chip, idx) => {
+                  const chipColors = [
+                    "bg-[#FFEB3B]",
+                    "bg-[#2196F3]",
+                    "bg-[#4CAF50]",
+                    "bg-[#FF9800]",
+                  ];
+                  return (
+                    <button
+                      key={chip}
+                      type="button"
+                      onClick={() => void handleSend(chip, [])}
+                      className={`flex items-start gap-2.5 p-3.5 rounded-none border-[3px] border-black text-black shadow-[5px_5px_0_#000] nb-press text-left text-xs font-bold cursor-pointer ${
+                        chipColors[idx % chipColors.length]
+                      }`}
+                    >
+                      <Sparkles className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>{chip}</span>
+                    </button>
+                  );
+                })}
               </motion.div>
             </div>
           ) : (
@@ -414,7 +425,7 @@ export function ChatApp() {
                 </div>
               </div>
 
-              <div className="shrink-0 px-4 sm:px-6 pb-5 pt-3 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+              <div className="shrink-0 px-4 sm:px-6 pb-5 pt-3 border-t-[3px] border-black bg-[var(--bg-primary)]">
                 <Composer
                   isHero={false}
                   isStreaming={isStreaming}

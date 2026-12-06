@@ -15,18 +15,18 @@ export function ArtifactPreview() {
           initial={{ width: 0, opacity: 0 }}
           animate={{ width: "44%", opacity: 1 }}
           exit={{ width: 0, opacity: 0 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden lg:flex flex-col h-full border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)] overflow-hidden shrink-0"
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden lg:flex flex-col h-full border-l-[3px] border-black bg-[#FFFBEB] text-black overflow-hidden shrink-0"
         >
-          <div className="h-14 flex items-center justify-between px-4 border-b border-[var(--border-subtle)]">
-            <span className="text-xs font-mono uppercase tracking-wider">
+          <div className="h-16 flex items-center justify-between px-4 border-b-[3px] border-black bg-[#FFEB3B]">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider">
               {artifact.title}
             </span>
             <button
               type="button"
               aria-label="Close preview"
               onClick={() => setArtifact(null)}
-              className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+              className="p-1.5 rounded-none border-[2px] border-black bg-[#FF5252] text-black nb-press cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

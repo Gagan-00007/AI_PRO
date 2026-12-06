@@ -127,17 +127,17 @@ export function SettingsModal() {
             initial={{ scale: 0.98, opacity: 0, y: 6 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.98, opacity: 0, y: 6 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-secondary)] overflow-hidden flex flex-col max-h-[88vh]"
+            className="w-full max-w-2xl rounded-none border-[4px] border-black shadow-[8px_8px_0_#000] bg-[#FFFBEB] text-black overflow-hidden flex flex-col max-h-[88vh]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
+            <div className="flex items-center justify-between px-5 py-4 border-b-[3px] border-black bg-[#FFEB3B]">
               <div>
-                <h2 className="text-lg font-light tracking-tight">
+                <h2 className="text-lg font-bold tracking-tight">
                   Settings &amp; API Keys (BYOK)
                 </h2>
-                <p className="text-xs text-[var(--text-secondary)]">
+                <p className="text-xs font-medium text-black">
                   Keys stay in your browser and are never stored on any server.
                 </p>
               </div>
@@ -145,14 +145,14 @@ export function SettingsModal() {
                 type="button"
                 aria-label="Close settings"
                 onClick={() => setSettingsOpen(false)}
-                className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                className="p-1.5 rounded-none border-[2px] border-black bg-[#FF5252] text-black nb-press cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Navigation Tabs */}
-            <div className="flex gap-1 px-5 pt-3 border-b border-[var(--border-subtle)]">
+            <div className="flex gap-2 px-5 py-3 border-b-[3px] border-black bg-[#FFFFFF]">
               {(
                 [
                   { id: "keys", label: "API Keys" },
@@ -165,10 +165,10 @@ export function SettingsModal() {
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id)}
-                  className={`px-3.5 py-2 text-xs font-medium border-b-2 transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider border-[2px] border-black transition-all duration-100 cursor-pointer ${
                     tab === t.id
-                      ? "border-[var(--text-primary)] text-[var(--text-primary)]"
-                      : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "bg-black text-white shadow-[3px_3px_0_#2196F3]"
+                      : "bg-[#FFFBEB] text-black hover:bg-[#FFEB3B]"
                   }`}
                 >
                   {t.label}
@@ -200,15 +200,15 @@ export function SettingsModal() {
                               setActiveProvider(pid);
                               setTestResult(null);
                             }}
-                            className={`flex items-center justify-between px-3 py-2.5 rounded-none border text-left text-xs transition-colors duration-200 cursor-pointer ${
+                            className={`flex items-center justify-between px-3 py-2.5 rounded-none border-[2px] border-black text-left text-xs font-bold transition-all duration-100 cursor-pointer ${
                               active
-                                ? "border-[var(--border-strong)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-primary)] font-medium"
-                                : "border-[var(--border-subtle)] bg-[var(--bg-primary)] hover:border-[var(--border-strong)] text-[var(--text-secondary)]"
+                                ? "bg-black text-white shadow-[3px_3px_0_#2196F3]"
+                                : "bg-[#FFFFFF] text-black hover:bg-[#FFEB3B]"
                             }`}
                           >
                             <span className="truncate">{meta.name}</span>
                             {configured && (
-                              <span className="w-1.5 h-1.5 rounded-none bg-[var(--text-primary)] shrink-0 ml-1" />
+                              <span className="w-2.5 h-2.5 rounded-none border border-black bg-[#4CAF50] shrink-0 ml-1" />
                             )}
                           </button>
                         );
@@ -217,7 +217,7 @@ export function SettingsModal() {
                   </div>
 
                   {/* Selected Provider Config */}
-                  <div className="p-4 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-primary)] space-y-4">
+                  <div className="p-4 rounded-none border-[3px] border-black shadow-[5px_5px_0_#000] bg-[#FFFFFF] text-black space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 className="text-sm font-medium">{activeMeta.name}</h3>
@@ -261,7 +261,7 @@ export function SettingsModal() {
                           type="button"
                           onClick={handleTest}
                           disabled={testing}
-                          className="px-3.5 py-2 rounded-xl bg-[var(--accent-bg)] text-[var(--accent-fg)] text-xs font-medium hover:opacity-90 disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-none nb-button text-xs uppercase tracking-wider disabled:opacity-50 flex items-center gap-1.5 cursor-pointer"
                         >
                           {testing && (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />

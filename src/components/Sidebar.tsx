@@ -78,27 +78,27 @@ export function Sidebar() {
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 272, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed md:relative z-40 h-full shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)] flex flex-col overflow-hidden"
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed md:relative z-40 h-full shrink-0 border-r-[3px] border-black bg-[#FFEB3B] text-black flex flex-col overflow-hidden"
           >
             <div className="w-[272px] h-full flex flex-col">
               {/* Top Brand + New Chat */}
-              <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--border-subtle)]">
+              <div className="h-16 px-4 flex items-center justify-between border-b-[3px] border-black">
                 <button
                   type="button"
                   onClick={() => selectConversation(null)}
-                  className="flex items-center gap-2.5 text-sm font-medium uppercase tracking-widest cursor-pointer"
+                  className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-widest cursor-pointer"
                 >
                   <GrokLogo size={20} />
                   <span>GROK</span>
                 </button>
-                <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => selectConversation(null)}
                     aria-label="New Chat"
                     title="New Chat (Ctrl+Shift+O)"
-                    className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                    className="p-1.5 rounded-none border-[2px] border-black bg-[#FFFFFF] text-black hover:bg-[#4CAF50] nb-press cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -106,7 +106,7 @@ export function Sidebar() {
                     type="button"
                     onClick={() => setSidebarOpen(false)}
                     aria-label="Close sidebar"
-                    className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] md:hidden transition-colors duration-200 cursor-pointer"
+                    className="p-1.5 rounded-none border-[2px] border-black bg-[#FF5252] text-black md:hidden nb-press cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -114,24 +114,24 @@ export function Sidebar() {
               </div>
 
               {/* Search */}
-              <div className="p-3 border-b border-[var(--border-subtle)]">
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-primary)] focus-within:border-[var(--border-strong)] transition-colors duration-200">
-                  <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
+              <div className="p-3 border-b-[3px] border-black">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-none border-[3px] border-black bg-[#FFFFFF] text-black shadow-[3px_3px_0_#000]">
+                  <Search className="w-3.5 h-3.5 text-black" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search chats..."
                     aria-label="Search conversations"
-                    className="w-full bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none"
+                    className="w-full bg-transparent text-xs font-mono font-bold text-black placeholder:text-[#4B5563] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Conversation List */}
-              <div className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1">
+              <div className="flex-1 overflow-y-auto px-2.5 py-2.5 space-y-2">
                 {filtered.length === 0 ? (
-                  <p className="px-3 py-6 text-center text-xs text-[var(--text-secondary)]">
+                  <p className="px-3 py-6 text-center text-xs font-bold text-black">
                     {conversations.length === 0
                       ? "No conversations yet"
                       : "No matching chats"}
@@ -142,10 +142,10 @@ export function Sidebar() {
                     return (
                       <div
                         key={conv.id}
-                        className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-none border-l-2 text-xs transition-colors duration-200 cursor-pointer ${
+                        className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-none border-[2px] border-black text-xs font-bold transition-all duration-100 cursor-pointer ${
                           active
-                            ? "border-l-[var(--border-strong)] bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium"
-                            : "border-l-transparent text-[var(--text-secondary)] hover:border-l-[var(--accent-rule)] hover:bg-[var(--bg-primary)] hover:text-[var(--text-primary)]"
+                            ? "bg-black text-white shadow-[3px_3px_0_#2196F3]"
+                            : "bg-[#FFFFFF] text-black hover:bg-[#FF9800] shadow-[2px_2px_0_#000]"
                         }`}
                         onClick={() => {
                           selectConversation(conv.id);
@@ -224,29 +224,29 @@ export function Sidebar() {
               </div>
 
               {/* Bottom Controls: Theme + BYOK Settings */}
-              <div className="p-3 border-t border-[var(--border-subtle)] space-y-2">
+              <div className="p-3 border-t-[3px] border-black space-y-2.5 bg-[#FFFBEB]">
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(true)}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] hover:border-t-[var(--accent-rule)] bg-[var(--bg-primary)] transition-colors duration-200 text-xs cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-none border-[3px] border-black bg-[#FFFFFF] text-black shadow-[3px_3px_0_#000] nb-press text-xs font-bold cursor-pointer"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <KeyRound className="w-3.5 h-3.5 shrink-0" />
-                    <span className="truncate font-medium">
+                    <span className="truncate">
                       {PROVIDERS[activeProvider].shortName} ·{" "}
                       {providerConfig?.selectedModel}
                     </span>
                   </div>
                   <span
-                    className={`w-2 h-2 rounded-none shrink-0 ${
-                      hasKey ? "bg-[var(--text-primary)]" : "bg-[var(--swiss-grey)]"
+                    className={`w-2.5 h-2.5 rounded-none border border-black shrink-0 ${
+                      hasKey ? "bg-[#4CAF50]" : "bg-[#FF5252]"
                     }`}
                     title={hasKey ? "API key configured" : "No API key set"}
                   />
                 </button>
 
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[11px] font-mono text-[var(--text-secondary)]">
+                  <span className="text-[11px] font-mono font-bold text-black">
                     Ctrl+K
                   </span>
                   <button
@@ -255,8 +255,8 @@ export function Sidebar() {
                       setTheme(theme === "dark" ? "light" : "dark")
                     }
                     aria-label="Toggle color theme"
-                    title="Toggle Swiss Light / Obsidian Dark"
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                    title="Toggle Light / Dark"
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-none border-[2px] border-black bg-[#2196F3] text-black font-bold text-xs nb-press cursor-pointer"
                   >
                     {theme === "dark" ? (
                       <>

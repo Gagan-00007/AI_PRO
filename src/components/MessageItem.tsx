@@ -104,7 +104,7 @@ export function MessageItem({
               )}
             </div>
           )}
-          <div className="px-4 py-3 rounded-none bg-[var(--bubble-user)] border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] text-[15px] leading-relaxed whitespace-pre-wrap">
+          <div className="px-4 py-3 rounded-none bg-[#FFEB3B] text-black border-[3px] border-black shadow-[5px_5px_0_#000] text-[15px] font-medium leading-relaxed whitespace-pre-wrap">
             {message.content}
           </div>
         </div>
@@ -116,11 +116,11 @@ export function MessageItem({
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-      className="group mb-7 pb-6 border-b border-[var(--border-subtle)] flex gap-3.5 items-start"
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="group mb-6 p-4 rounded-none border-[3px] border-black bg-[var(--bg-elevated)] shadow-[5px_5px_0_#000] flex gap-3.5 items-start"
     >
-      <div className="shrink-0 mt-0.5 w-7 h-7 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-primary)]">
-        <GrokLogo size={15} spinning={Boolean(message.isStreaming)} />
+      <div className="shrink-0 mt-0.5 w-8 h-8 rounded-none border-[2px] border-black bg-[#2196F3] text-black flex items-center justify-center">
+        <GrokLogo size={16} spinning={Boolean(message.isStreaming)} />
       </div>
 
       <div className="flex-1 min-w-0">
@@ -129,7 +129,7 @@ export function MessageItem({
             <button
               type="button"
               onClick={() => setShowThinking((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none border-[2px] border-black bg-[#FF9800] text-black text-xs font-bold nb-press cursor-pointer"
             >
               <Sparkles className="w-3 h-3" />
               <span className="uppercase tracking-wider text-[11px]">
@@ -152,7 +152,7 @@ export function MessageItem({
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-2 p-3 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-secondary)] text-xs text-[var(--text-secondary)] font-mono whitespace-pre-wrap leading-relaxed">
+                  <div className="mt-2 p-3 rounded-none border-[2px] border-black bg-[#FFFBEB] text-black text-xs font-mono whitespace-pre-wrap leading-relaxed">
                     {combinedReasoning}
                   </div>
                 </motion.div>
@@ -162,8 +162,8 @@ export function MessageItem({
         )}
 
         {message.error ? (
-          <div className="p-3.5 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-elevated)] text-sm text-[var(--text-primary)]">
-            <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] block mb-1">
+          <div className="p-3.5 rounded-none border-[3px] border-black bg-[#FF5252] text-black shadow-[4px_4px_0_#000] text-sm font-medium">
+            <span className="font-mono text-xs font-bold uppercase tracking-wider block mb-1">
               Request Error
             </span>
             {message.error}

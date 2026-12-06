@@ -345,7 +345,7 @@ export function VoiceOverlay() {
               type="button"
               onClick={() => setVoiceOverlayOpen(false)}
               aria-label="Close voice mode"
-              className="p-2 rounded-none border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+              className="p-2 rounded-none border-[3px] border-black bg-[#FF5252] text-black shadow-[3px_3px_0_#000] nb-press cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -400,10 +400,10 @@ export function VoiceOverlay() {
                   void startListening();
                 }
               }}
-              className={`p-4 rounded-none border transition-colors duration-200 cursor-pointer ${
+              className={`p-4 rounded-none border-[3px] border-black shadow-[4px_4px_0_#000] nb-press cursor-pointer ${
                 muted
-                  ? "border-[var(--border-strong)] bg-[var(--accent-bg)] text-[var(--accent-fg)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                  ? "bg-[#FF5252] text-black"
+                  : "bg-[#FFEB3B] text-black"
               }`}
               aria-label={muted ? "Unmute microphone" : "Mute microphone"}
               title={muted ? "Unmute mic" : "Mute mic"}
@@ -418,7 +418,7 @@ export function VoiceOverlay() {
             <button
               type="button"
               onClick={handleInterrupt}
-              className="px-5 py-3.5 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] hover:border-t-[var(--accent-rule)] bg-[var(--bg-elevated)] text-xs uppercase tracking-wider font-medium flex items-center gap-2 transition-colors duration-200 cursor-pointer"
+              className="px-5 py-3.5 rounded-none nb-button text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer"
             >
               <Square className="w-3.5 h-3.5 fill-current" />
               <span>Interrupt / Tap to Talk</span>
