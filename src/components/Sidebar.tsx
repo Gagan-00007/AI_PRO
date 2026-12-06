@@ -106,7 +106,8 @@ export function Sidebar() {
                     type="button"
                     onClick={() => setSidebarOpen(false)}
                     aria-label="Close sidebar"
-                    className="p-1.5 rounded-none border-[2px] border-black bg-[#FF5252] text-black md:hidden nb-press cursor-pointer"
+                    title="Close sidebar"
+                    className="p-1.5 rounded-none border-[2px] border-black bg-[#FF5252] text-black nb-press cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
