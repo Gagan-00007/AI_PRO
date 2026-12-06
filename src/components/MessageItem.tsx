@@ -76,9 +76,9 @@ export function MessageItem({
   if (isUser) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22, ease: "easeOut" }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         className="flex justify-end mb-6"
       >
         <div className="max-w-[82%] sm:max-w-[72%] space-y-2">
@@ -90,12 +90,12 @@ export function MessageItem({
                     key={att.id}
                     src={att.dataUrl}
                     alt={att.name}
-                    className="max-h-48 rounded-xl border border-[var(--border-subtle)] object-cover"
+                    className="max-h-48 rounded-none border border-[var(--border-subtle)] object-cover"
                   />
                 ) : (
                   <div
                     key={att.id}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)]"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)]"
                   >
                     <FileText className="w-3.5 h-3.5" />
                     <span className="truncate max-w-[180px]">{att.name}</span>
@@ -104,7 +104,7 @@ export function MessageItem({
               )}
             </div>
           )}
-          <div className="px-4 py-3 rounded-2xl rounded-br-sm bg-[var(--bubble-user)] border border-[var(--border-subtle)] text-[15px] leading-relaxed whitespace-pre-wrap">
+          <div className="px-4 py-3 rounded-none bg-[var(--bubble-user)] border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] text-[15px] leading-relaxed whitespace-pre-wrap">
             {message.content}
           </div>
         </div>
@@ -114,13 +114,13 @@ export function MessageItem({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
-      className="group mb-7 flex gap-3.5 items-start"
+      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+      className="group mb-7 pb-6 border-b border-[var(--border-subtle)] flex gap-3.5 items-start"
     >
-      <div className="shrink-0 mt-0.5 w-7 h-7 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-primary)]">
-        <GrokLogo size={16} spinning={Boolean(message.isStreaming)} />
+      <div className="shrink-0 mt-0.5 w-7 h-7 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--text-primary)]">
+        <GrokLogo size={15} spinning={Boolean(message.isStreaming)} />
       </div>
 
       <div className="flex-1 min-w-0">
@@ -129,10 +129,10 @@ export function MessageItem({
             <button
               type="button"
               onClick={() => setShowThinking((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors duration-200 cursor-pointer"
             >
               <Sparkles className="w-3 h-3" />
-              <span>
+              <span className="uppercase tracking-wider text-[11px]">
                 {parsed.isThinkingOpen && message.isStreaming
                   ? "Thinking..."
                   : "Thought process"}
@@ -149,10 +149,10 @@ export function MessageItem({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-2 p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-xs text-[var(--text-secondary)] font-mono whitespace-pre-wrap leading-relaxed">
+                  <div className="mt-2 p-3 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-secondary)] text-xs text-[var(--text-secondary)] font-mono whitespace-pre-wrap leading-relaxed">
                     {combinedReasoning}
                   </div>
                 </motion.div>
@@ -162,7 +162,7 @@ export function MessageItem({
         )}
 
         {message.error ? (
-          <div className="p-3.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-sm text-[var(--text-primary)]">
+          <div className="p-3.5 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-elevated)] text-sm text-[var(--text-primary)]">
             <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)] block mb-1">
               Request Error
             </span>
@@ -174,7 +174,7 @@ export function MessageItem({
               <MarkdownRenderer content={displayAnswer} />
             ) : message.isStreaming ? (
               <div className="flex items-center gap-2 py-1 text-sm text-[var(--text-secondary)]">
-                <span className="inline-block w-2 h-2 rounded-full bg-[var(--text-primary)] animate-pulse" />
+                <span className="inline-block w-2 h-2 rounded-none bg-[var(--text-primary)] animate-pulse" />
                 <span className="font-mono text-xs">Generating...</span>
               </div>
             ) : null}
@@ -186,13 +186,14 @@ export function MessageItem({
         )}
 
         {!message.isStreaming && (
-          <div className="mt-2.5 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1 opacity-70 group-hover:opacity-100 transition-opacity">
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1 opacity-75 group-hover:opacity-100 transition-opacity duration-200">
               <button
                 type="button"
                 onClick={handleCopy}
+                aria-label="Copy response"
                 title="Copy response"
-                className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
               >
                 {copied ? (
                   <Check className="w-3.5 h-3.5" />
@@ -205,11 +206,12 @@ export function MessageItem({
                 <button
                   type="button"
                   onClick={() => onSpeak(displayAnswer, message.id)}
+                  aria-label={isSpeaking ? "Stop speaking" : "Read aloud"}
                   title={isSpeaking ? "Stop speaking" : "Read aloud"}
-                  className={`p-1.5 rounded-lg hover:bg-[var(--bg-hover)] transition-colors cursor-pointer ${
+                  className={`p-1.5 rounded-none border transition-colors duration-200 cursor-pointer ${
                     isSpeaking
-                      ? "text-[var(--text-primary)] bg-[var(--bg-hover)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "border-[var(--border-strong)] text-[var(--text-primary)] bg-[var(--bg-hover)]"
+                      : "border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {isSpeaking ? (
@@ -224,8 +226,9 @@ export function MessageItem({
                 <button
                   type="button"
                   onClick={onRegenerate}
+                  aria-label="Regenerate response"
                   title="Regenerate response"
-                  className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                  className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                 </button>
@@ -233,7 +236,7 @@ export function MessageItem({
             </div>
 
             {message.model && (
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className="font-mono text-[11px] text-[var(--text-secondary)]">
                 {message.model}
                 {message.tokenEstimate ? ` · ~${message.tokenEstimate} tok` : ""}
               </span>

@@ -344,7 +344,8 @@ export function VoiceOverlay() {
             <button
               type="button"
               onClick={() => setVoiceOverlayOpen(false)}
-              className="p-2 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              aria-label="Close voice mode"
+              className="p-2 rounded-none border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -399,11 +400,12 @@ export function VoiceOverlay() {
                   void startListening();
                 }
               }}
-              className={`p-4 rounded-full border transition-colors cursor-pointer ${
+              className={`p-4 rounded-none border transition-colors duration-200 cursor-pointer ${
                 muted
-                  ? "border-[var(--text-primary)] bg-[var(--accent-bg)] text-[var(--accent-fg)]"
+                  ? "border-[var(--border-strong)] bg-[var(--accent-bg)] text-[var(--accent-fg)]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--border-strong)]"
               }`}
+              aria-label={muted ? "Unmute microphone" : "Mute microphone"}
               title={muted ? "Unmute mic" : "Mute mic"}
             >
               {muted ? (
@@ -416,7 +418,7 @@ export function VoiceOverlay() {
             <button
               type="button"
               onClick={handleInterrupt}
-              className="px-5 py-3.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-xs font-medium flex items-center gap-2 cursor-pointer"
+              className="px-5 py-3.5 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] hover:border-t-[var(--accent-rule)] bg-[var(--bg-elevated)] text-xs uppercase tracking-wider font-medium flex items-center gap-2 transition-colors duration-200 cursor-pointer"
             >
               <Square className="w-3.5 h-3.5 fill-current" />
               <span>Interrupt / Tap to Talk</span>

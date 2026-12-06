@@ -15,17 +15,18 @@ export function ArtifactPreview() {
           initial={{ width: 0, opacity: 0 }}
           animate={{ width: "44%", opacity: 1 }}
           exit={{ width: 0, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 300, damping: 32 }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           className="hidden lg:flex flex-col h-full border-l border-[var(--border-subtle)] bg-[var(--bg-secondary)] overflow-hidden shrink-0"
         >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)]">
+          <div className="h-14 flex items-center justify-between px-4 border-b border-[var(--border-subtle)]">
             <span className="text-xs font-mono uppercase tracking-wider">
               {artifact.title}
             </span>
             <button
               type="button"
+              aria-label="Close preview"
               onClick={() => setArtifact(null)}
-              className="p-1 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

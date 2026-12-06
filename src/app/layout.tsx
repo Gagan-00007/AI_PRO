@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GROK // Monochrome AI",
+  title: "GROK // Swiss Minimalist AI",
   description:
-    "Grok-inspired monochrome black & white AI chatbot with voice mode and Bring Your Own Key (BYOK).",
+    "Swiss International Style monochrome AI chatbot with voice mode and Bring Your Own Key (BYOK).",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="dark h-full antialiased" suppressHydrationWarning>
+    <html lang="en" className="light h-full antialiased" suppressHydrationWarning>
       <body
-        className="min-h-full flex flex-col overflow-hidden selection:bg-white selection:text-black"
+        className="min-h-full flex flex-col overflow-hidden selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black"
         suppressHydrationWarning
       >
         {children}

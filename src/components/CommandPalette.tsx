@@ -104,23 +104,24 @@ export function CommandPalette() {
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-[14vh] p-4"
         >
           <motion.div
-            initial={{ scale: 0.96, opacity: 0, y: -8 }}
+            initial={{ scale: 0.98, opacity: 0, y: -6 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.96, opacity: 0, y: -8 }}
-            transition={{ duration: 0.16 }}
+            exit={{ scale: 0.98, opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] shadow-2xl overflow-hidden"
+            className="w-full max-w-lg rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-secondary)] overflow-hidden"
           >
             <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[var(--border-subtle)]">
-              <Search className="w-4 h-4 text-[var(--text-muted)]" />
+              <Search className="w-4 h-4 text-[var(--text-secondary)]" />
               <input
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command, provider, or chat..."
-                className="w-full bg-transparent text-sm focus:outline-none placeholder:text-[var(--text-muted)]"
+                aria-label="Command search"
+                className="w-full bg-transparent text-sm focus:outline-none placeholder:text-[var(--text-secondary)]"
               />
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-[var(--border-subtle)] text-[var(--text-muted)]">
+              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-none border border-[var(--border-subtle)] text-[var(--text-secondary)]">
                 ESC
               </span>
             </div>
@@ -135,7 +136,7 @@ export function CommandPalette() {
                     setOpen(false);
                     setQuery("");
                   }}
-                  className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs hover:bg-[var(--bg-hover)] text-left transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-3 px-3 py-2 rounded-none text-xs hover:bg-[var(--bg-hover)] text-left transition-colors duration-200 cursor-pointer"
                 >
                   <span className="text-[var(--text-secondary)]">{a.icon}</span>
                   <span>{a.label}</span>
@@ -144,7 +145,7 @@ export function CommandPalette() {
 
               {matchingChats.length > 0 && (
                 <div className="pt-2 mt-2 border-t border-[var(--border-subtle)]">
-                  <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)]">
+                  <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)]">
                     Conversations
                   </div>
                   {matchingChats.map((c) => (
@@ -156,7 +157,7 @@ export function CommandPalette() {
                         setOpen(false);
                         setQuery("");
                       }}
-                      className="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs hover:bg-[var(--bg-hover)] text-left transition-colors cursor-pointer"
+                      className="w-full flex items-center gap-3 px-3 py-2 rounded-none text-xs hover:bg-[var(--bg-hover)] text-left transition-colors duration-200 cursor-pointer"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                       <span className="truncate">{c.title}</span>

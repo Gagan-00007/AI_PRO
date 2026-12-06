@@ -124,18 +124,18 @@ export function SettingsModal() {
           onClick={() => setSettingsOpen(false)}
         >
           <motion.div
-            initial={{ scale: 0.96, opacity: 0, y: 8 }}
+            initial={{ scale: 0.98, opacity: 0, y: 6 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.96, opacity: 0, y: 8 }}
-            transition={{ type: "spring", stiffness: 340, damping: 30 }}
+            exit={{ scale: 0.98, opacity: 0, y: 6 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]"
+            className="w-full max-w-2xl rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-secondary)] overflow-hidden flex flex-col max-h-[88vh]"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)]">
               <div>
-                <h2 className="text-base font-semibold tracking-tight">
-                  Settings & API Keys (BYOK)
+                <h2 className="text-lg font-light tracking-tight">
+                  Settings &amp; API Keys (BYOK)
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
                   Keys stay in your browser and are never stored on any server.
@@ -143,8 +143,9 @@ export function SettingsModal() {
               </div>
               <button
                 type="button"
+                aria-label="Close settings"
                 onClick={() => setSettingsOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -199,15 +200,15 @@ export function SettingsModal() {
                               setActiveProvider(pid);
                               setTestResult(null);
                             }}
-                            className={`flex items-center justify-between px-3 py-2.5 rounded-xl border text-left text-xs transition-all cursor-pointer ${
+                            className={`flex items-center justify-between px-3 py-2.5 rounded-none border text-left text-xs transition-colors duration-200 cursor-pointer ${
                               active
-                                ? "border-[var(--text-primary)] bg-[var(--bg-elevated)] font-medium"
-                                : "border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-[var(--text-secondary)]"
+                                ? "border-[var(--border-strong)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-primary)] font-medium"
+                                : "border-[var(--border-subtle)] bg-[var(--bg-primary)] hover:border-[var(--border-strong)] text-[var(--text-secondary)]"
                             }`}
                           >
                             <span className="truncate">{meta.name}</span>
                             {configured && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0 ml-1" />
+                              <span className="w-1.5 h-1.5 rounded-none bg-[var(--text-primary)] shrink-0 ml-1" />
                             )}
                           </button>
                         );
@@ -216,7 +217,7 @@ export function SettingsModal() {
                   </div>
 
                   {/* Selected Provider Config */}
-                  <div className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] space-y-4">
+                  <div className="p-4 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-primary)] space-y-4">
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 className="text-sm font-medium">{activeMeta.name}</h3>
@@ -245,6 +246,7 @@ export function SettingsModal() {
                           />
                           <button
                             type="button"
+                            aria-label={showKey ? "Hide API key" : "Show API key"}
                             onClick={() => setShowKey((v) => !v)}
                             className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                           >

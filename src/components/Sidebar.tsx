@@ -78,33 +78,35 @@ export function Sidebar() {
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 272, opacity: 1 }}
             exit={{ width: 0, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 320, damping: 32 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="fixed md:relative z-40 h-full shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)] flex flex-col overflow-hidden"
           >
             <div className="w-[272px] h-full flex flex-col">
               {/* Top Brand + New Chat */}
-              <div className="p-3.5 flex items-center justify-between border-b border-[var(--border-subtle)]">
+              <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={() => selectConversation(null)}
-                  className="flex items-center gap-2.5 text-sm font-semibold tracking-tight cursor-pointer"
+                  className="flex items-center gap-2.5 text-sm font-medium uppercase tracking-widest cursor-pointer"
                 >
-                  <GrokLogo size={22} />
+                  <GrokLogo size={20} />
                   <span>GROK</span>
                 </button>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => selectConversation(null)}
+                    aria-label="New Chat"
                     title="New Chat (Ctrl+Shift+O)"
-                    className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setSidebarOpen(false)}
-                    className="p-1.5 rounded-lg hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] md:hidden cursor-pointer"
+                    aria-label="Close sidebar"
+                    className="p-1.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] md:hidden transition-colors duration-200 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -112,23 +114,24 @@ export function Sidebar() {
               </div>
 
               {/* Search */}
-              <div className="p-3">
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-                  <Search className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+              <div className="p-3 border-b border-[var(--border-subtle)]">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-none border border-[var(--border-subtle)] bg-[var(--bg-primary)] focus-within:border-[var(--border-strong)] transition-colors duration-200">
+                  <Search className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Search chats..."
-                    className="w-full bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                    aria-label="Search conversations"
+                    className="w-full bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Conversation List */}
-              <div className="flex-1 overflow-y-auto px-2.5 space-y-1">
+              <div className="flex-1 overflow-y-auto px-2.5 py-2 space-y-1">
                 {filtered.length === 0 ? (
-                  <p className="px-3 py-6 text-center text-xs text-[var(--text-muted)]">
+                  <p className="px-3 py-6 text-center text-xs text-[var(--text-secondary)]">
                     {conversations.length === 0
                       ? "No conversations yet"
                       : "No matching chats"}
@@ -139,10 +142,10 @@ export function Sidebar() {
                     return (
                       <div
                         key={conv.id}
-                        className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                        className={`group flex items-center justify-between gap-2 px-2.5 py-2 rounded-none border-l-2 text-xs transition-colors duration-200 cursor-pointer ${
                           active
-                            ? "bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium"
-                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                            ? "border-l-[var(--border-strong)] bg-[var(--bg-hover)] text-[var(--text-primary)] font-medium"
+                            : "border-l-transparent text-[var(--text-secondary)] hover:border-l-[var(--accent-rule)] hover:bg-[var(--bg-primary)] hover:text-[var(--text-primary)]"
                         }`}
                         onClick={() => {
                           selectConversation(conv.id);
@@ -187,24 +190,27 @@ export function Sidebar() {
                               <button
                                 type="button"
                                 onClick={() => togglePinConversation(conv.id)}
+                                aria-label={conv.pinned ? "Unpin conversation" : "Pin conversation"}
                                 title={conv.pinned ? "Unpin" : "Pin"}
-                                className="p-1 rounded hover:bg-[var(--bg-primary)]"
+                                className="p-1 rounded-none hover:bg-[var(--bg-hover)] cursor-pointer"
                               >
                                 <Pin className="w-3 h-3" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => startRename(conv.id, conv.title)}
+                                aria-label="Rename conversation"
                                 title="Rename"
-                                className="p-1 rounded hover:bg-[var(--bg-primary)]"
+                                className="p-1 rounded-none hover:bg-[var(--bg-hover)] cursor-pointer"
                               >
                                 <Pencil className="w-3 h-3" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => deleteConversation(conv.id)}
+                                aria-label="Delete conversation"
                                 title="Delete"
-                                className="p-1 rounded hover:bg-[var(--bg-primary)]"
+                                className="p-1 rounded-none hover:bg-[var(--bg-hover)] cursor-pointer"
                               >
                                 <Trash2 className="w-3 h-3" />
                               </button>
@@ -222,7 +228,7 @@ export function Sidebar() {
                 <button
                   type="button"
                   onClick={() => setSettingsOpen(true)}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] hover:border-[var(--border-strong)] transition-colors text-xs cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] hover:border-t-[var(--accent-rule)] bg-[var(--bg-primary)] transition-colors duration-200 text-xs cursor-pointer"
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <KeyRound className="w-3.5 h-3.5 shrink-0" />
@@ -232,15 +238,15 @@ export function Sidebar() {
                     </span>
                   </div>
                   <span
-                    className={`w-2 h-2 rounded-full shrink-0 ${
-                      hasKey ? "bg-[var(--text-primary)]" : "bg-[var(--text-muted)]"
+                    className={`w-2 h-2 rounded-none shrink-0 ${
+                      hasKey ? "bg-[var(--text-primary)]" : "bg-[var(--swiss-grey)]"
                     }`}
                     title={hasKey ? "API key configured" : "No API key set"}
                   />
                 </button>
 
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                  <span className="text-[11px] font-mono text-[var(--text-secondary)]">
                     Ctrl+K
                   </span>
                   <button
@@ -248,8 +254,9 @@ export function Sidebar() {
                     onClick={() =>
                       setTheme(theme === "dark" ? "light" : "dark")
                     }
-                    title="Toggle Obsidian Dark / Stark Light"
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-[var(--bg-hover)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+                    aria-label="Toggle color theme"
+                    title="Toggle Swiss Light / Obsidian Dark"
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
                   >
                     {theme === "dark" ? (
                       <>

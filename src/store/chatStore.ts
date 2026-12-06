@@ -59,7 +59,7 @@ function createDefaultProviders(): AppSettings["providers"] {
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
-  theme: "dark",
+  theme: "light",
   activeProvider: "xai",
   providers: createDefaultProviders(),
   mode: "normal",

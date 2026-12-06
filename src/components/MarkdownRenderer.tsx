@@ -42,7 +42,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             if (!isBlock) {
               return (
                 <code
-                  className="px-1.5 py-0.5 mx-0.5 rounded-md font-mono text-[13px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
+                  className="px-1.5 py-0.5 mx-0.5 rounded-none font-mono text-[13px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
                   {...props}
                 >
                   {children}
@@ -119,7 +119,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           },
           table({ children }) {
             return (
-              <div className="my-3 overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
+              <div className="my-3 overflow-x-auto rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)]">
                 <table className="w-full text-left text-sm border-collapse">
                   {children}
                 </table>
@@ -194,7 +194,7 @@ function CodeBlock({
   };
 
   return (
-    <div className="my-3.5 rounded-xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--code-bg)]">
+    <div className="my-3.5 rounded-none overflow-hidden border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--code-bg)]">
       <div className="flex items-center justify-between px-3.5 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs text-[var(--text-secondary)]">
         <span className="font-mono uppercase tracking-wider text-[11px]">
           {language}
@@ -204,7 +204,7 @@ function CodeBlock({
             <button
               type="button"
               onClick={onPreview}
-              className="flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="flex items-center gap-1 px-2 py-0.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>Preview</span>
@@ -213,7 +213,7 @@ function CodeBlock({
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1 px-2 py-0.5 rounded-md hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
           >
             {copied ? (
               <>

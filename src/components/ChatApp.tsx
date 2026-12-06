@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import {
   Command,
   Download,
@@ -278,154 +278,159 @@ export function ChatApp() {
     Boolean(activeCfg?.apiKey?.trim()) || activePid === "custom";
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <Sidebar />
+    <MotionConfig reducedMotion="user">
+      <div className="flex h-screen w-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <Sidebar />
 
-      <main className="flex-1 flex flex-col min-w-0 h-full relative">
-        {/* Top Bar */}
-        <header className="h-14 shrink-0 px-4 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 backdrop-blur-md z-20">
-          <div className="flex items-center gap-2.5">
-            {!sidebarOpen && (
-              <button
-                type="button"
-                onClick={() => setSidebarOpen(true)}
-                title="Open sidebar"
-                className="p-2 rounded-xl hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                <PanelLeft className="w-4 h-4" />
-              </button>
-            )}
+        <main className="flex-1 flex flex-col min-w-0 h-full relative">
+          {/* Top Bar */}
+          <header className="h-14 shrink-0 px-5 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] z-20">
+            <div className="flex items-center gap-3">
+              {!sidebarOpen && (
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(true)}
+                  aria-label="Open sidebar"
+                  title="Open sidebar"
+                  className="p-2 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                >
+                  <PanelLeft className="w-4 h-4" />
+                </button>
+              )}
 
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] hover:border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs transition-colors cursor-pointer"
-            >
-              <span className="font-medium">
-                {PROVIDERS[activePid].shortName}
-              </span>
-              <span className="text-[var(--text-muted)]">/</span>
-              <span className="font-mono text-[var(--text-secondary)] max-w-[140px] sm:max-w-[220px] truncate">
-                {activeCfg?.selectedModel}
-              </span>
-            </button>
-
-            {!hasKey && (
               <button
                 type="button"
                 onClick={() => setSettingsOpen(true)}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--accent-bg)] text-[var(--accent-fg)] text-xs font-medium hover:opacity-90 cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] hover:border-t-[var(--accent-rule)] bg-[var(--bg-elevated)] text-xs transition-colors duration-200 cursor-pointer"
               >
-                <KeyRound className="w-3 h-3" />
-                <span>Add API Key</span>
+                <span className="font-medium uppercase tracking-wider">
+                  {PROVIDERS[activePid].shortName}
+                </span>
+                <span className="text-[var(--text-secondary)]">/</span>
+                <span className="font-mono text-[var(--text-secondary)] max-w-[140px] sm:max-w-[220px] truncate">
+                  {activeCfg?.selectedModel}
+                </span>
               </button>
-            )}
-          </div>
 
-          <div className="flex items-center gap-1.5">
-            {!isHero && (
-              <button
-                type="button"
-                onClick={exportMarkdown}
-                title="Export chat as Markdown"
-                className="p-2 rounded-xl hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-              >
-                <Download className="w-4 h-4" />
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setCommandPaletteOpen(true)}
-              title="Command Palette (Ctrl+K)"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
-            >
-              <Command className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline font-mono text-[11px]">K</span>
-            </button>
-          </div>
-        </header>
-
-        {/* Chat Area */}
-        {isHero ? (
-          <div className="flex-1 flex flex-col items-center justify-center px-4 pb-12 overflow-y-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="flex flex-col items-center text-center mb-8"
-            >
-              <div className="w-14 h-14 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center mb-5 animate-pulse-ring">
-                <GrokLogo size={28} />
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mb-2">
-                What&apos;s on your mind?
-              </h1>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">
-                Monochrome AI workspace. Bring your own API key, type or speak
-                in real time.
-              </p>
-            </motion.div>
-
-            <Composer
-              isHero={true}
-              isStreaming={isStreaming}
-              onSend={handleSend}
-              onStop={handleStop}
-            />
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.15, duration: 0.35 }}
-              className="mt-6 flex flex-wrap items-center justify-center gap-2 max-w-2xl"
-            >
-              {STARTER_CHIPS.map((chip) => (
+              {!hasKey && (
                 <button
-                  key={chip}
                   type="button"
-                  onClick={() => void handleSend(chip, [])}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] hover:bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer"
+                  onClick={() => setSettingsOpen(true)}
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-none border border-[var(--border-strong)] bg-[var(--accent-bg)] text-[var(--accent-fg)] text-xs uppercase tracking-wider font-medium hover:opacity-90 transition-opacity duration-200 cursor-pointer"
                 >
-                  <Sparkles className="w-3 h-3 shrink-0" />
-                  <span>{chip}</span>
+                  <KeyRound className="w-3 h-3" />
+                  <span>Add API Key</span>
                 </button>
-              ))}
-            </motion.div>
-          </div>
-        ) : (
-          <>
-            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
-              <div className="max-w-3xl mx-auto">
-                {messages.map((msg, idx) => (
-                  <MessageItem
-                    key={msg.id}
-                    message={msg}
-                    isLast={idx === messages.length - 1}
-                    onRegenerate={handleRegenerate}
-                    onSpeak={handleSpeak}
-                    speakingId={speakingId}
-                  />
-                ))}
-                <div ref={scrollEndRef} />
-              </div>
+              )}
             </div>
 
-            <div className="shrink-0 px-4 sm:px-6 pb-4 pt-2 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)] to-transparent">
+            <div className="flex items-center gap-2">
+              {!isHero && (
+                <button
+                  type="button"
+                  onClick={exportMarkdown}
+                  aria-label="Export chat as Markdown"
+                  title="Export chat as Markdown"
+                  className="p-2 rounded-none border border-transparent hover:border-[var(--border-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setCommandPaletteOpen(true)}
+                aria-label="Open Command Palette"
+                title="Command Palette (Ctrl+K)"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-none border border-[var(--border-subtle)] hover:border-[var(--border-strong)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+              >
+                <Command className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline font-mono text-[11px]">K</span>
+              </button>
+            </div>
+          </header>
+
+          {/* Chat Area */}
+          {isHero ? (
+            <div className="flex-1 flex flex-col items-center justify-center px-6 pb-12 overflow-y-auto">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col items-center text-center mb-8"
+              >
+                <div className="w-12 h-12 rounded-none border border-[var(--border-subtle)] border-t-2 border-t-[var(--border-strong)] bg-[var(--bg-elevated)] flex items-center justify-center mb-5">
+                  <GrokLogo size={24} />
+                </div>
+                <span className="eyebrow mb-2">Swiss Monochrome Workspace</span>
+                <h1 className="text-3xl sm:text-4xl font-light tracking-tight mb-3">
+                  What&apos;s on your mind?
+                </h1>
+                <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-md">
+                  Bring your own API key. Type or speak in real time with clarity.
+                </p>
+              </motion.div>
+
               <Composer
-                isHero={false}
+                isHero={true}
                 isStreaming={isStreaming}
                 onSend={handleSend}
                 onStop={handleStop}
               />
-            </div>
-          </>
-        )}
-      </main>
 
-      <ArtifactPreview />
-      <SettingsModal />
-      <VoiceOverlay />
-      <CommandPalette />
-    </div>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.12, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl"
+              >
+                {STARTER_CHIPS.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => void handleSend(chip, [])}
+                    className="swiss-card flex items-start gap-2.5 p-3.5 bg-[var(--bg-secondary)] hover:bg-[var(--bg-hover)] text-left text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-200 cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--text-primary)]" />
+                    <span>{chip}</span>
+                  </button>
+                ))}
+              </motion.div>
+            </div>
+          ) : (
+            <>
+              <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-8">
+                <div className="max-w-3xl mx-auto">
+                  {messages.map((msg, idx) => (
+                    <MessageItem
+                      key={msg.id}
+                      message={msg}
+                      isLast={idx === messages.length - 1}
+                      onRegenerate={handleRegenerate}
+                      onSpeak={handleSpeak}
+                      speakingId={speakingId}
+                    />
+                  ))}
+                  <div ref={scrollEndRef} />
+                </div>
+              </div>
+
+              <div className="shrink-0 px-4 sm:px-6 pb-5 pt-3 border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]">
+                <Composer
+                  isHero={false}
+                  isStreaming={isStreaming}
+                  onSend={handleSend}
+                  onStop={handleStop}
+                />
+              </div>
+            </>
+          )}
+        </main>
+
+        <ArtifactPreview />
+        <SettingsModal />
+        <VoiceOverlay />
+        <CommandPalette />
+      </div>
+    </MotionConfig>
   );
 }
